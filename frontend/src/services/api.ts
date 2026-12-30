@@ -3,7 +3,8 @@ import axios from "axios";
 // Prefer env-configured backend URL; fall back to Vite dev proxy.
 // - Dev: Vite proxy maps `/api/*` -> `http://127.0.0.1:8000/*`
 // - Prod: set `VITE_API_BASE_URL` to your backend origin (e.g. https://api.example.com)
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ??
+  (import.meta.env.DEV ? "/api" : "https://skillio-api.vercel.app");
 
 export const api = axios.create({
   baseURL: API_BASE_URL,

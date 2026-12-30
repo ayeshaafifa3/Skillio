@@ -31,13 +31,13 @@ Use simple bullet points.
     try:
         client = _get_client()
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": "You are a professional career advisor."},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.3,
-            max_tokens=600
+            max_completion_tokens=600
         )
 
         return response.choices[0].message.content

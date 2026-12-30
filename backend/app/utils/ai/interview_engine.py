@@ -107,13 +107,13 @@ Begin with an appropriate DSA or logic question for this difficulty level.
     try:
         client = _get_client()
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.6,
-            max_tokens=300
+            max_completion_tokens=300
         )
 
         return response.choices[0].message.content.strip()
@@ -159,13 +159,13 @@ Ask the next programming question or follow-up at {level} difficulty level.
     try:
         client = _get_client()
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.6,
-            max_tokens=350
+            max_completion_tokens=350
         )
 
         return response.choices[0].message.content.strip()

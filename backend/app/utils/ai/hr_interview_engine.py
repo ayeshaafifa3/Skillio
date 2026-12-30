@@ -105,13 +105,13 @@ Start an HR/behavioral interview at {level} level naturally. Ask the candidate a
     try:
         client = _get_client()
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": HR_SYSTEM_PROMPT},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.6,
-            max_tokens=250
+            max_completion_tokens=250
         )
 
         return response.choices[0].message.content.strip()
@@ -164,13 +164,13 @@ Keep the conversation flowing naturally. Ask ONE follow-up question.
     try:
         client = _get_client()
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": HR_SYSTEM_PROMPT},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.6,
-            max_tokens=300
+            max_completion_tokens=300
         )
 
         return response.choices[0].message.content.strip()

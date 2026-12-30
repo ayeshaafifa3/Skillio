@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -34,6 +36,10 @@ app.add_middleware(
         "http://localhost:5174",  # Vite fallback port we observed
         "http://127.0.0.1:5174",  # Vite fallback (127.0.0.1)
         "http://localhost:3000",  # Alternative frontend port
+    ] + [
+        origin.strip()
+        for origin in os.getenv("CORS_ORIGINS", "").split(",")
+        if origin.strip()
     ],
     allow_credentials=True,
     allow_methods=["*"],

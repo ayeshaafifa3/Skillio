@@ -17,7 +17,10 @@ router = APIRouter()
 
 Base.metadata.create_all(bind=engine)
 
-UPLOAD_DIR = "uploads"
+UPLOAD_DIR = os.getenv(
+    "UPLOAD_DIR",
+    "/tmp/skillio/uploads" if os.getenv("VERCEL") else "uploads",
+)
 
 def get_db():
     db = SessionLocal()
